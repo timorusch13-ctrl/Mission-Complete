@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Complete - Brettspiel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap');
+
+        :root {
+            --neon-green: #39ff14;
+            --dark-bg: #0e1113;
+            --surface: #16191d;
+            --surface-variant: #1a1c1e;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #e2e2e6;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .text-neon { color: var(--neon-green); }
+        .bg-neon { background-color: var(--neon-green); }
+        .border-neon { border-color: var(--neon-green); }
+        .shadow-neon { box-shadow: 0 0 20px rgba(57, 255, 20, 0.2); }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--dark-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--surface-variant); border-radius: 10px; border: 2px solid var(--dark-bg); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--neon-green); }
+
+        .reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .nav-blur { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+
+        .italic-black { font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -0.05em; }
+        
+        #mobile-menu {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            pointer-events: none;
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        #mobile-menu.open {
+            pointer-events: auto;
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed top-6 left-0 right-0 z-50 px-6">
+        <div class="max-w-4xl mx-auto bg-[#1a1c1e]/80 nav-blur rounded-2xl p-3 border border-white/5 flex justify-between items-center shadow-2xl">
+            <div class="flex items-center gap-3 px-3 cursor-pointer group">
+                <div class="text-neon">
+                    <svg width="22" height="22" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 55L45 80L90 25" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="135 30"/>
+                    </svg>
+                </div>
+                <span class="text-sm font-bold tracking-tight uppercase italic">Mission Complete</span>
+            </div>
+
+            <div class="hidden md:flex gap-1">
+                <a href="#home" class="px-4 py-2 rounded-xl text-[13px] font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-all">Start</a>
+                <a href="#board" class="px-4 py-2 rounded-xl text-[13px] font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-all">Spielfeld</a>
+                <a href="#rules" class="px-4 py-2 rounded-xl text-[13px] font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-all">Regeln</a>
+                <a href="#infos" class="px-4 py-2 rounded-xl text-[13px] font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-all">Infos</a>
+            </div>
+
+            <button class="md:hidden p-2 text-slate-400" id="menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="fixed inset-0 z-[100] bg-[#0e1113] p-10 flex flex-col justify-center gap-8">
+        <button id="close-btn" class="absolute top-10 right-10 text-slate-400 text-3xl">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="#home" class="mobile-nav-link text-5xl italic-black hover:text-neon">Start</a>
+        <a href="#board" class="mobile-nav-link text-5xl italic-black hover:text-neon">Spielfeld</a>
+        <a href="#rules" class="mobile-nav-link text-5xl italic-black hover:text-neon">Regeln</a>
+        <a href="#infos" class="mobile-nav-link text-5xl italic-black hover:text-neon">Infos</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-64 pb-32 px-6">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="reveal active">
+                <div class="inline-flex items-center gap-2 px-3 py-1 mb-8 text-[11px] font-bold bg-white/5 text-slate-400 rounded-full border border-white/10 uppercase tracking-widest">
+                    <i class="fas fa-sparkles text-neon"></i>
+                    Entwickelt von Timo & Markus
+                </div>
+                <h1 class="text-7xl md:text-9xl italic-black leading-[0.9] mb-10 tracking-tighter">
+                    Ready to <br />
+                    <span class="text-neon">Complete.</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-400 mb-12 leading-relaxed max-w-2xl mx-auto font-medium">
+                    Das taktische Brettspiel. Erfülle deine Aufgaben, nutze die Powerups 
+                    und kehre als Erster zur Basis zurück.
+                </p>
+                <div class="flex justify-center gap-4">
+                    <a href="#rules" class="px-10 py-4 bg-neon text-black rounded-full font-bold transition-transform hover:scale-105 active:scale-95 shadow-neon">
+                        Regeln & Ablauf
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Board Visualizer -->
+    <section id="board" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="bg-[#16191d] rounded-[3rem] border border-white/5 overflow-hidden relative group min-h-[400px] md:min-h-[700px] flex items-center justify-center reveal">
+                <!-- Image Container -->
+                <img 
+                    src="IMG-20260108-WA0006~2.jpg" 
+                    alt="Mission Complete Spielfeld" 
+                    class="absolute inset-0 w-full h-full object-contain p-4 md:p-8 opacity-90 group-hover:opacity-100 transition-opacity duration-700"
+                    onerror="this.style.display='none'; document.getElementById('image-fallback').style.display='block';"
+                >
+                
+                <!-- Fallback content if image fails to load -->
+                <div id="image-fallback" class="hidden text-center p-10 z-10">
+                    <div class="w-20 h-20 bg-white/5 rounded-3xl flex items-center justify-center mx-auto mb-6 text-slate-700 group-hover:text-neon transition-colors">
+                        <i class="fas fa-image text-4xl"></i>
+                    </div>
+                    <h2 class="text-3xl italic-black tracking-tighter mb-2">Spielfeld-Ansicht</h2>
+                    <p class="text-slate-500 max-w-sm mx-auto font-medium">
+                        Das Bild des Spielfelds wird hier geladen.
+                    </p>
+                </div>
+                
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0e1113]/40 via-transparent to-transparent pointer-events-none"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rules Section -->
+    <section id="rules" class="py-32 px-6 bg-[#16191d]">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-20 text-center reveal">
+                <h2 class="text-5xl italic-black tracking-tighter mb-4 text-white">Der Spielablauf</h2>
+                <div class="w-20 h-1 bg-neon rounded-full shadow-[0_0_10px_#39ff14] mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+                <!-- Step 01 -->
+                <div class="p-10 bg-[#0e1113] rounded-3xl border border-white/5 flex gap-6 items-start hover:border-neon/30 transition-all group reveal">
+                    <div class="bg-neon/10 p-3 rounded-xl text-neon shrink-0 group-hover:bg-neon group-hover:text-black transition-colors">
+                        <i class="fas fa-th-large"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg italic-black mb-2 text-white">Powerup-Platzierung</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed font-medium italic">Zuerst wird eine Platzierungskarte gezogen. Sie zeigt oben die exakten Punkte auf dem Spielfeld an, an denen die Powerups platziert werden müssen.</p>
+                    </div>
+                </div>
+
+                <!-- Step 02 -->
+                <div class="p-10 bg-[#0e1113] rounded-3xl border border-white/5 flex gap-6 items-start hover:border-neon/30 transition-all group reveal">
+                    <div class="bg-neon/10 p-3 rounded-xl text-neon shrink-0 group-hover:bg-neon group-hover:text-black transition-colors">
+                        <i class="fas fa-crosshairs"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg italic-black mb-2 text-white">Aufgabenkarten</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed font-medium italic">Jeder Spieler erhält 5 Aufgabenkarten. Das Ziel: Erfülle alle 5 Aufgaben, um für den Sieg qualifiziert zu sein.</p>
+                    </div>
+                </div>
+
+                <!-- Step 03 -->
+                <div class="p-10 bg-[#0e1113] rounded-3xl border border-white/5 flex gap-6 items-start hover:border-neon/30 transition-all group reveal">
+                    <div class="bg-neon/10 p-3 rounded-xl text-neon shrink-0 group-hover:bg-neon group-hover:text-black transition-colors">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg italic-black mb-2 text-white">Powerup-Sammlung</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed font-medium italic">Wichtig: Powerups sind gesperrt, bis du eine Aufgabe hast, die sie erfordert. Du darfst sie NUR einsammeln, wenn du die passende Aufgabenkarte besitzt.</p>
+                    </div>
+                </div>
+
+                <!-- Step 04 -->
+                <div class="p-10 bg-[#0e1113] rounded-3xl border border-white/5 flex gap-6 items-start hover:border-neon/30 transition-all group reveal">
+                    <div class="bg-neon/10 p-3 rounded-xl text-neon shrink-0 group-hover:bg-neon group-hover:text-black transition-colors">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg italic-black mb-2 text-white">Der finale Sieg</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed font-medium italic">Sobald du alle 5 Aufgaben abgeschlossen hast du gewonnen.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar (New Section: Infos) -->
+    <section id="infos" class="py-32 px-6 bg-[#0e1113]">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-16 text-center reveal">
+                <h2 class="text-5xl italic-black tracking-tighter mb-4 text-white">Infos</h2>
+                <div class="w-20 h-1 bg-neon rounded-full shadow-[0_0_10px_#39ff14] mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center reveal">
+                <div class="p-8 bg-[#16191d] rounded-[2rem] border border-white/5">
+                    <div class="text-[10px] font-bold text-neon uppercase tracking-widest mb-3">Spieler</div>
+                    <div class="text-4xl italic-black">4 - 6</div>
+                    <p class="text-xs text-slate-500 mt-2 font-medium">Perfekt für Gruppen</p>
+                </div>
+                <div class="p-8 bg-[#16191d] rounded-[2rem] border border-white/5">
+                    <div class="text-[10px] font-bold text-neon uppercase tracking-widest mb-3">Dauer</div>
+                    <div class="text-4xl italic-black">~45 Min</div>
+                    <p class="text-xs text-slate-500 mt-2 font-medium">Pro Spielrunde</p>
+                </div>
+                <div class="p-8 bg-[#16191d] rounded-[2rem] border border-white/5">
+                    <div class="text-[10px] font-bold text-neon uppercase tracking-widest mb-3">Alter</div>
+                    <div class="text-4xl italic-black">6+</div>
+                    <p class="text-xs text-slate-500 mt-2 font-medium">Empfohlenes Alter</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 text-center bg-[#0e1113] border-t border-white/5">
+        <div class="text-xl italic-black opacity-20 mb-6 italic text-white">Mission Complete</div>
+        <div class="flex justify-center gap-3 mb-8">
+            <div class="w-2 h-2 rounded-full shadow-[0_0_5px_#ef4444]" style="background-color: #ef4444"></div>
+            <div class="w-2 h-2 rounded-full shadow-[0_0_5px_#3b82f6]" style="background-color: #3b82f6"></div>
+            <div class="w-2 h-2 rounded-full shadow-[0_0_5px_#f97316]" style="background-color: #f97316"></div>
+            <div class="w-2 h-2 rounded-full shadow-[0_0_5px_#eab308]" style="background-color: #eab308"></div>
+        </div>
+        <p class="text-[10px] font-bold text-slate-600 tracking-[0.5em] uppercase">© 2026 Timo & Markus</p>
+    </footer>
+
+    <script>
+        // Scroll Reveal Logic
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const links = document.querySelectorAll('.mobile-nav-link');
+
+        menuBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+        closeBtn.addEventListener('click', () => mobileMenu.classList.remove('open'));
+        links.forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+        });
+
+        // Initial check
+        reveal();
+    </script>
+</body>
+</html>
